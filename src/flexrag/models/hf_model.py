@@ -625,7 +625,7 @@ class HFEncoder(EncoderBase):
             encoder = self.model
 
         # encode
-        input_dict = self.tokenizer.batch_encode_plus(
+        input_dict = self.tokenizer(
             texts,
             return_tensors="pt",
             max_length=self.max_encode_length,
@@ -716,7 +716,7 @@ class HFClipEncoder(EncoderBase):
     @TIME_METER("hf_clip_encode")
     @torch.no_grad()
     def encode_text(self, texts: list[str]) -> np.ndarray:
-        input_dict = self.tokenizer.batch_encode_plus(
+        input_dict = self.tokenizer(
             texts,
             return_tensors="pt",
             max_length=self.max_encode_length,
